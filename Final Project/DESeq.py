@@ -29,6 +29,6 @@ def run():
     return results
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": ## Used to make this script runnable on its own
     os.makedirs(config.OUTPUT_DIR, exist_ok=True)
     run()

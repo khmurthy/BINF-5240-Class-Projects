@@ -40,5 +40,5 @@ def run(results):
     plt.close(fig)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__": ## Used to make this script runnable on its own
     run(pd.read_csv(os.path.join(config.OUTPUT_DIR, "deseq_results.csv"), index_col=0))
