@@ -65,7 +65,7 @@ Each analysis script can also be run on its own, e.g. `python PCA.py`. `DEAnalys
 **PCA.**
 - **Input:** log2(normalized count + 1) for every gene, including genes with zero reads. Genes with no variance have no effect on the result.
 - **Method:** two components, computed with scikit-learn.
-- **Clustering:** DBSCAN on the PC1/PC2 scores (`eps = 40`, `min_samples = 2`). Samples that don't belong to any cluster are labelled noise. Each black X marks the mean position of a cluster.
+- **Clustering:** DBSCAN on the PC1/PC2 scores (`eps = 40`, `min_samples = 2`). Samples that don't belong to any cluster are labeled noise. Each black X marks the mean position of a cluster.
 
 **DESeq2** (pydeseq2).
 - **Input:** raw counts rounded to whole numbers. No genes are filtered out beforehand.
@@ -92,13 +92,13 @@ Each analysis script can also be run on its own, e.g. `python PCA.py`. `DEAnalys
 
 | File | Contents |
 |---|---|
-| `PCA.png` | PC1 vs PC2, coloured by treatment group |
-| `PCA_dbscan.png` | PC1 vs PC2, coloured by DBSCAN cluster, with centroids |
+| `PCA.png` | PC1 vs PC2, colored by treatment group |
+| `PCA_dbscan.png` | PC1 vs PC2, colored by DBSCAN cluster, with centroids |
 | `deseq_results.csv` | Full DESeq2 results for every gene with a valid padj |
 | `DE_genes.csv` | The DE genes (Up and Down), sorted by padj |
 | `DE_heatmap.png` | Heatmap of the top 30 DE genes, with gene names |
 | `DE_heatmap_all.png` | Heatmap of all DE genes |
-| `volcano.png` | Volcano plot, with the top 10 DE genes labelled |
+| `volcano.png` | Volcano plot, with the top 10 DE genes labeled |
 | `gsea_results.csv` | NES, nominal p-value and FDR for every gene set |
 | `GSEA.png` | Bar plot of the top and bottom pathways by NES |
 
