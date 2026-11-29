@@ -41,7 +41,7 @@ There are 8 samples, 4 per group, and no sample is dropped from any analysis.
 
 All outputs are written to `results/`. The GSEA step downloads gene sets through gseapy, so it needs an internet connection.
 
-Each analysis script can also be run on its own, e.g. `python PCA.py`. `DEAnalysis.py`, `VolcanoPlot.py` and `GSEA.py` read `results/deseq_results.csv`, so run `DESeq.py` (or `main.py`) once before running them.
+Each analysis script can also be run on its own. Note, `python PCA.py`. `DEAnalysis.py`, `VolcanoPlot.py` and `GSEA.py` read `results/deseq_results.csv`, so run `DESeq.py` (or `main.py`) once before running them.
 
 ## Files
 
