@@ -13,6 +13,7 @@ The scripts included here can be used to analyze other differentially-expressed 
 Data that can be analyzed here should be:
 - From 2 sample groups: 1 control and 1 treatment group;
 - In the form of gene-level read counts, i.e. gene expression data;
+- In just one individual .tsv file, with different prefixes for raw and normalized counts;
 - From human cells.
 
 To change which data you analyze, to adjust the analysis settings, or to change the appearance of the output graphics, edit config.py.

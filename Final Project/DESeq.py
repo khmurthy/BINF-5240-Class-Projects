@@ -12,7 +12,7 @@ from load_data import load_counts
 
 def run():
     counts = load_counts(config.RAW_PREFIX)
-    counts = counts.round().astype(int)   # DESeq2 needs whole numbers; no genes are pre-filtered
+    counts = counts.round().astype(int)   # DESeq2 needs whole numbers
 
     metadata = pd.DataFrame({"condition": pd.Series(config.SAMPLES)})
 
