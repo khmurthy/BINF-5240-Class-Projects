@@ -23,8 +23,13 @@ def run():
     stats = DeseqStats(dds, contrast=["condition", config.TREATMENT, config.CONTROL], quiet=True)
     stats.summary()
 
-    results = stats.results_df.dropna(subset=["padj"])
-    results.to_csv(os.path.join(config.OUTPUT_DIR, "deseq_results.csv"))
+    results = stats.results_df.dropna(subset=["padj"])  # Drops any genes that do not have a padj value
+                                                        # Genes are not given a padj by DESeq2 if they:
+                                                        # Have 0 reads;
+                                                        # Have such low average counts that DESeq2 deems them certainly insignifcant;
+                                                        # Have outlying values beyond Cook's distance.
+                                                        # Read DESeq2 documentation to learn more.
+    results.to_csv(os.path.join(config.OUTPUT_DIR, "deseq_results.csv")) # OUTPUT -> deseq_results.csv
     print(f"DESeq2 tested {len(results)} genes")
     return results
 

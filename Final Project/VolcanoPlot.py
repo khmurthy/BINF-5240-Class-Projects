@@ -21,7 +21,7 @@ def run(results):
         ax.scatter(sub.log2FoldChange, sub.neglog10, s=6, color=config.COLORS[call],
                    label=f"{call} ({len(sub)})")
 
-    # Cutoff lines
+    # Cutoff lines determined by values in config file
     ax.axhline(-np.log10(config.PADJ_CUTOFF), color="grey", ls="--", lw=0.8)
     ax.axvline(config.LFC_UP_CUTOFF, color="grey", ls="--", lw=0.8)
     ax.axvline(config.LFC_DOWN_CUTOFF, color="grey", ls="--", lw=0.8)
@@ -29,7 +29,7 @@ def run(results):
     # Label the most significant genes
     top = results[results.call != "NS"].nsmallest(config.N_LABELS, "padj")
     texts = [ax.text(row.log2FoldChange, row.neglog10, gene, fontsize=7) for gene, row in top.iterrows()]
-    adjust_text(texts, ax=ax)   # nudge labels so they don't overlap
+    adjust_text(texts, ax=ax)   # nudge labels so they don't overlap using my favorite module, adjustText!
 
     ax.set_xlabel(f"log2 fold change ({config.TREATMENT} / {config.CONTROL})")
     ax.set_ylabel("-log10 adjusted p-value")

@@ -50,7 +50,7 @@ def run():
     clusters = sorted(set(labels) - {-1})
     cluster_colors = {f"Cluster {c + 1}": config.CLUSTER_COLORS[c] for c in clusters}
     cluster_colors["Noise"] = config.COLORS["NS"]
-    centroids = np.array([pcs.loc[labels == c, ["PC1", "PC2"]].mean() for c in clusters])
+    centroids = np.array([pcs.loc[labels == c, ["PC1", "PC2"]].mean() for c in clusters]) # Centroids are calculated for visualization
     plot(pcs, pct, "cluster", cluster_colors,
          f"PCA with DBSCAN clustering (epsilon = {config.DBSCAN_EPSILON}, min_samples = {config.DBSCAN_MIN_SAMPLES})",
          "PCA_dbscan.png", centroids=centroids)

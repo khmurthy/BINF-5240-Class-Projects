@@ -16,19 +16,19 @@ def run(results):
                       permutation_num=config.GSEA_PERMUTATIONS, seed=config.SEED,
                       outdir=None, verbose=False)
     res = gsea.res2d[["Term", "NES", "NOM p-val", "FDR q-val"]].copy()
-    res[["NES", "NOM p-val", "FDR q-val"]] = res[["NES", "NOM p-val", "FDR q-val"]].astype(float)
-    res = res.sort_values("NES", ascending=False)
-    res.to_csv(os.path.join(config.OUTPUT_DIR, "gsea_results.csv"), index=False)
+    res[["NES", "NOM p-val", "FDR q-val"]] = res[["NES", "NOM p-val", "FDR q-val"]].astype(float) # Make float so it can be sorted
+    res = res.sort_values("NES", ascending=False) # Sorts the results from highest NES to lowest
+    res.to_csv(os.path.join(config.OUTPUT_DIR, "gsea_results.csv"), index=False) # OUTPUT -> gsea_results.csv
     print(f"{(res['FDR q-val'] < config.GSEA_FDR_CUTOFF).sum()} gene sets with FDR < {config.GSEA_FDR_CUTOFF}")
 
-    # Bar plot: top pathways in each direction (EDIT: Also include pathways of note identified in paper)
+    # Bar plot: top pathways in each direction
     top = pd.concat([res.head(config.N_PATHWAYS), res.tail(config.N_PATHWAYS)]).drop_duplicates("Term")
-    top = top.sort_values("NES")
+    top = top.sort_values("NES") # So that only the gene sets with the highest NES will be shown
     colors = [config.COLORS["Up"] if n > 0 else config.COLORS["Down"] for n in top.NES]
 
     fig, ax = plt.subplots(figsize=(7, 0.3 * len(top) + 1.5))
     ax.barh(top.Term, top.NES, color=colors)
-    for i, q in enumerate(top["FDR q-val"]):
+    for i, q in enumerate(top["FDR q-val"]): # Bars representing gene sets with an FDR < cutoff (by default, 0.25) get a * next to them
         if q < config.GSEA_FDR_CUTOFF:
             ax.text(top.NES.iloc[i], i, " *", va="center")
     ax.axvline(0, color="black", lw=0.8)

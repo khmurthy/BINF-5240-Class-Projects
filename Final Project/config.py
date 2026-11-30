@@ -16,7 +16,7 @@ CELL_TYPE = "HCAEC"
 CONTROL = "Vehicle"
 TREATMENT = "Medin"
 
-# Sample name: group name
+# Sample name: group name,
 SAMPLES = {
     "HCAEC04221B": "Vehicle",
     "HCAEC1":      "Vehicle",
@@ -47,12 +47,12 @@ DPI = 150       # resolution of the plots
 
 # ---- GSEA ----
 GENE_SETS = "MSigDB_Hallmark_2020"   # Enrichr library name (to be downloaded using gseapy)
-GSEA_PERMUTATIONS = 1000    #
-GSEA_FDR_CUTOFF = 0.25      #
+GSEA_PERMUTATIONS = 1000    # number of times to shuffle the GSEA
+GSEA_FDR_CUTOFF = 0.25      # an FDR less than this is considered a significant FDR for a gene set
 N_PATHWAYS = 10             # pathways shown in each direction on the GSEA plot
-SEED = 42                   #
+SEED = 42                   # change this or make random to shuffle the GSEA differently; it will run the same every time if you keep this the same
 
 # ---- DBSCAN Clustering for PCA ----
 DBSCAN_EPSILON = 40     # max distance (in PC units) for two samples to count as neighbors
 DBSCAN_MIN_SAMPLES = 2  # samples needed within epsilon distance to start a new cluster
-CLUSTER_COLORS = ["#e69f00", "#009e73", "#7b5ea7"]   # clusters 1, 2, 3 (orange, green, purple) for DBSCAN
+CLUSTER_COLORS = ["#e69f00", "#009e73", "#7b5ea7"]   # clusters 1, 2, 3 (orange, green, purple) for DBSCAN. You can add more if you have to.

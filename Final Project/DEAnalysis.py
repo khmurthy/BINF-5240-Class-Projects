@@ -11,7 +11,7 @@ from load_data import load_counts
 
 ## Label each gene Up, Down, or NS using the cutoffs in config.
 def call_genes(results):
-    sig = results.padj <= config.PADJ_CUTOFF
+    sig = results.padj <= config.PADJ_CUTOFF # Genes are considered significantly DE if its padj is less than or equal to the cutoff
     up = sig & (results.log2FoldChange > config.LFC_UP_CUTOFF)
     down = sig & (results.log2FoldChange < config.LFC_DOWN_CUTOFF)
     return np.where(up, "Up", np.where(down, "Down", "NS"))
